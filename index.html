@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Winning List – Lê Mai Quốc Cường</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --bg2: #13161e;
+    --bg3: #1a1e29;
+    --bg4: #21263a;
+    --border: #2a3050;
+    --border2: #364070;
+    --text: #e8ecf8;
+    --text2: #8b94b8;
+    --text3: #5a6380;
+    --gold: #f5c842;
+    --gold2: #e8a800;
+    --orange: #ff7340;
+    --orange2: #cc5520;
+    --blue: #4a9eff;
+    --blue2: #2070dd;
+    --green: #3dd68c;
+    --green2: #1aaa60;
+    --red: #ff5a5a;
+    --purple: #a78bfa;
+    --teal: #2dd4bf;
+    --radius: 10px;
+    --radius-lg: 16px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: #fff; color: #111; }
+    .no-print { display: none !important; }
+    .page { page-break-after: avoid; }
+  }
+
+  /* ── TOP HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #0f1520 0%, #1a1e2e 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 28px 14px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .header-left {}
+  .header-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .header-name {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.1;
+  }
+  .header-meta {
+    font-size: 11px;
+    color: var(--text3);
+    margin-top: 4px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .header-meta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .dot { width: 5px; height: 5px; border-radius: 50%; display: inline-block; }
+  .dot-gold { background: var(--gold); }
+  .dot-blue { background: var(--blue); }
+  .dot-green { background: var(--green); }
+
+  .header-phases {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .phase-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 7px 13px;
+    min-width: 120px;
+    cursor: default;
+  }
+  .phase-badge.active { border-color: var(--gold); }
+
+  .phase-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text3);
+  }
+  .phase-badge.active .phase-label { color: var(--gold); }
+  .phase-title { font-size: 11px; font-weight: 600; color: var(--text2); margin-top: 2px; }
+  .phase-badge.active .phase-title { color: var(--text); }
+  .phase-dates { font-size: 10px; color: var(--text3); font-family: 'JetBrains Mono', monospace; margin-top: 1px; }
+
+  /* ── ONE THING ── */
+  .one-thing-bar {
+    background: linear-gradient(90deg, #1a1500 0%, #1e1a00 100%);
+    border-bottom: 1px solid #4a3800;
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .ot-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold2);
+    white-space: nowrap;
+  }
+  .ot-text {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .ot-why {
+    font-size: 11px;
+    color: #a08050;
+    margin-left: auto;
+    font-style: italic;
+  }
+
+  /* ── MAIN GRID ── */
+  .main {
+    padding: 20px 28px;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar { display: flex; flex-direction: column; gap: 14px; }
+
+  .section-block {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .section-head {
+    padding: 9px 14px;
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .section-head-icon {
+    font-size: 13px;
+  }
+  .section-head-title {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--text2);
+  }
+  .section-head .badge-count {
+    margin-left: auto;
+    background: var(--bg4);
+    border: 1px solid var(--border2);
+    border-radius: 20px;
+    padding: 1px 8px;
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--text3);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── MUST HAVE LIST ── */
+  .must-list { padding: 8px 0; }
+
+  .must-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 14px;
+    border-bottom: 1px solid rgba(42,48,80,0.5);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .must-item:last-child { border-bottom: none; }
+  .must-item:hover { background: rgba(255,255,255,0.02); }
+
+  .must-num {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--bg4);
+    border: 1px solid var(--border2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text3);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .must-content { flex: 1; }
+  .must-title { font-size: 12px; font-weight: 600; color: var(--text); line-height: 1.3; }
+  .must-sub { font-size: 10px; color: var(--text3); margin-top: 2px; }
+  .must-time {
+    font-size: 9px;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--teal);
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+
+  /* ── MAYBE LIST ── */
+  .maybe-list { padding: 8px 0; }
+
+  .maybe-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 7px 14px;
+    border-bottom: 1px solid rgba(42,48,80,0.4);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .maybe-item:last-child { border-bottom: none; }
+  .maybe-item:hover { background: rgba(255,255,255,0.02); }
+
+  .maybe-letter {
+    width: 17px;
+    height: 17px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .lA { background: rgba(74,158,255,0.15); color: var(--blue); }
+  .lB { background: rgba(61,214,140,0.15); color: var(--green); }
+  .lC { background: rgba(167,139,250,0.15); color: var(--purple); }
+  .lD { background: rgba(255,115,64,0.15); color: var(--orange); }
+  .lE { background: rgba(45,212,191,0.15); color: var(--teal); }
+
+  .maybe-content { flex: 1; }
+  .maybe-title { font-size: 11px; font-weight: 600; color: var(--text2); }
+  .maybe-sub { font-size: 10px; color: var(--text3); margin-top: 1px; }
+
+  /* ── TRACKER AREA ── */
+  .tracker { display: flex; flex-direction: column; gap: 14px; }
+
+  .tracker-block {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  /* ── TRACKER TABLE ── */
+  .tracker-head {
+    padding: 9px 14px;
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+  }
+  .tracker-head-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .tracker-head-title {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--text2);
+  }
+  .tracker-legend {
+    display: flex;
+    gap: 12px;
+    font-size: 9px;
+    color: var(--text3);
+  }
+  .tracker-legend span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+  }
+  .ld-done { background: var(--green); }
+  .ld-partial { background: var(--gold); }
+  .ld-miss { background: var(--border2); }
+  .ld-win { background: var(--orange); border: 1px solid var(--orange2); }
+
+  .tracker-dates {
+    display: flex;
+    gap: 2px;
+    margin-top: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .tracker-dates::-webkit-scrollbar { height: 3px; }
+  .tracker-dates::-webkit-scrollbar-track { background: var(--bg); }
+  .tracker-dates::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+  .date-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    min-width: 20px;
+  }
+  .date-num {
+    font-size: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text3);
+    line-height: 1;
+  }
+  .date-month {
+    font-size: 7px;
+    color: var(--text3);
+    opacity: 0.6;
+    line-height: 1;
+  }
+
+  /* ── HABIT ROWS ── */
+  .habit-table { width: 100%; border-collapse: collapse; }
+
+  .habit-row {
+    border-bottom: 1px solid rgba(42,48,80,0.5);
+  }
+  .habit-row:last-child { border-bottom: none; }
+
+  .habit-label-cell {
+    padding: 5px 14px;
+    width: 200px;
+    min-width: 160px;
+    vertical-align: middle;
+  }
+  .habit-label-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .habit-label-sub {
+    font-size: 9px;
+    color: var(--text3);
+    margin-top: 1px;
+  }
+
+  .habit-dots-cell {
+    padding: 5px 14px 5px 4px;
+    vertical-align: middle;
+  }
+  .habit-dots {
+    display: flex;
+    gap: 2px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .habit-dots::-webkit-scrollbar { display: none; }
+
+  .hdot {
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+    background: var(--bg4);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hdot:hover { border-color: var(--border2); transform: scale(1.1); }
+  .hdot.done { background: rgba(61,214,140,0.2); border-color: var(--green2); }
+  .hdot.win { background: rgba(255,115,64,0.25); border-color: var(--orange); }
+  .hdot.done::after { content: '✓'; font-size: 9px; color: var(--green); }
+  .hdot.win::after { content: '★'; font-size: 8px; color: var(--gold); }
+
+  /* ── WIN ROW ── */
+  .win-row {
+    background: rgba(255,115,64,0.06);
+    border-top: 1px solid rgba(255,115,64,0.2);
+  }
+
+  .win-label-cell {
+    padding: 6px 14px;
+    vertical-align: middle;
+  }
+  .win-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .win-label span { font-size: 13px; }
+
+  .win-dots-cell {
+    padding: 6px 14px 6px 4px;
+    vertical-align: middle;
+  }
+
+  /* ── OUTCOME / OUTPUT ── */
+  .outcomes-grid {
+    padding: 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .outcome-item {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 9px 11px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .oc-num {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .oc-num-green { background: rgba(61,214,140,0.15); color: var(--green); }
+  .oc-num-blue { background: rgba(74,158,255,0.15); color: var(--blue); }
+  .oc-content { flex: 1; }
+  .oc-title { font-size: 11px; font-weight: 600; color: var(--text); line-height: 1.3; }
+  .oc-meta {
+    font-size: 9px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text3);
+    margin-top: 3px;
+  }
+  .oc-deadline {
+    font-size: 9px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--orange);
+    margin-top: 2px;
+  }
+
+  .col-head {
+    padding: 7px 14px 4px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+  .col-head-green { color: var(--green2); }
+  .col-head-blue { color: var(--blue2); background: rgba(74,158,255,0.04); }
+
+  /* ── ROADMAP ── */
+  .roadmap-rows { padding: 8px 0; }
+  .roadmap-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 8px 14px;
+    border-bottom: 1px solid rgba(42,48,80,0.4);
+  }
+  .roadmap-row:last-child { border-bottom: none; }
+  .roadmap-row.current { background: rgba(245,200,66,0.04); }
+
+  .rm-phase-badge {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 90px;
+  }
+  .rm-icon { font-size: 12px; }
+  .rm-phase-name { font-size: 10px; font-weight: 700; color: var(--text2); }
+  .rm-dates {
+    font-size: 9px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text3);
+    min-width: 90px;
+    padding-top: 1px;
+  }
+  .rm-desc { font-size: 11px; color: var(--text2); flex: 1; }
+  .rm-desc strong { color: var(--text); font-weight: 600; }
+
+  /* ── QUOTES FOOTER ── */
+  .quotes-bar {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 10px 28px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .quote-item {
+    font-size: 10px;
+    color: var(--text3);
+    font-style: italic;
+    line-height: 1.5;
+    padding-left: 8px;
+    border-left: 2px solid var(--border2);
+  }
+
+  .bottom-bar {
+    background: var(--bg3);
+    border-top: 1px solid var(--border);
+    padding: 8px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .bottom-question {
+    font-size: 11px;
+    color: var(--text3);
+    font-style: italic;
+  }
+  .bottom-counters {
+    display: flex;
+    gap: 16px;
+  }
+  .counter-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+  }
+  .counter-dot { width: 7px; height: 7px; border-radius: 2px; }
+  .counter-label { color: var(--text3); }
+  .counter-value {
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text2);
+  }
+
+  /* ── STATS ROW ── */
+  .stats-row {
+    display: flex;
+    gap: 10px;
+    padding: 0 28px 18px;
+    flex-wrap: wrap;
+  }
+  .stat-card {
+    flex: 1;
+    min-width: 100px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .stat-label { font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text3); }
+  .stat-value { font-size: 22px; font-weight: 800; font-family: 'JetBrains Mono', monospace; color: var(--text); line-height: 1; }
+  .stat-sub { font-size: 9px; color: var(--text3); }
+
+  /* Streak coloring */
+  .stat-gold .stat-value { color: var(--gold); }
+  .stat-orange .stat-value { color: var(--orange); }
+  .stat-green .stat-value { color: var(--green); }
+  .stat-blue .stat-value { color: var(--blue); }
+</style>
+</head>
+<body>
+
+<!-- TOP HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div class="header-tag">⚡ 31 ngày PPC ADS đột phá · 10K3D</div>
+    <div class="header-name">Lê Mai Quốc Cường</div>
+    <div class="header-meta">
+      <span><span class="dot dot-gold"></span> 25/05/2026 → 25/06/2026</span>
+      <span><span class="dot dot-blue"></span> PPC ADS Specialist</span>
+      <span><span class="dot dot-green"></span> Target: 800 Sales · TaCoS &lt;70%</span>
+    </div>
+  </div>
+  <div class="header-phases">
+    <div class="phase-badge active">
+      <div class="phase-label">🔥 G1 · Hiện tại</div>
+      <div class="phase-title">Xây nền tảng</div>
+      <div class="phase-dates">25/05 – 07/06</div>
+    </div>
+    <div class="phase-badge">
+      <div class="phase-label">🚀 G2</div>
+      <div class="phase-title">Tăng tốc</div>
+      <div class="phase-dates">08/06 – 18/06</div>
+    </div>
+    <div class="phase-badge">
+      <div class="phase-label">🏆 G3</div>
+      <div class="phase-title">Thu hoạch</div>
+      <div class="phase-dates">19/06 – 25/06</div>
+    </div>
+  </div>
+</div>
+
+<!-- ONE THING BAR -->
+<div class="one-thing-bar">
+  <div class="ot-label">⚡ The One Thing – Quân domino duy nhất</div>
+  <div class="ot-text">Nắm vững Pre-launch & Launch ADS – Tối ưu hóa hiệu suất PPC Amazon</div>
+  <div class="ot-why">Đây là nền tảng đầu tiên cho mục tiêu 800 Sales · TaCoS &lt;70%</div>
+</div>
+
+<!-- MAIN GRID -->
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <!-- 7 MUST HAVE -->
+    <div class="section-block">
+      <div class="section-head">
+        <span class="section-head-icon">🛡️</span>
+        <span class="section-head-title">7 Must Have – Luật sắt không thương lượng</span>
+        <span class="badge-count">7</span>
+      </div>
+      <div class="must-list">
+        <div class="must-item">
+          <div class="must-num">1</div>
+          <div class="must-content">
+            <div class="must-title">Dậy sớm – Khởi đầu ngày mới</div>
+            <div class="must-sub">Thân · Tâm · Trí · ONE THING</div>
+            <div class="must-time">04:30 AM</div>
+          </div>
+        </div>
+        <div class="must-item">
+          <div class="must-num">2</div>
+          <div class="must-content">
+            <div class="must-title">Deep Work ADS</div>
+            <div class="must-sub">Nghiên cứu KW · Tối ưu chiến dịch</div>
+            <div class="must-time">2h · 08:00–10:00</div>
+          </div>
+        </div>
+        <div class="must-item">
+          <div class="must-num">3</div>
+          <div class="must-content">
+            <div class="must-title">Nghiên cứu KW &amp; ASIN</div>
+            <div class="must-sub">Phân tích đối thủ · Chuẩn hóa bộ KW</div>
+            <div class="must-time">1h · Tối thiểu</div>
+          </div>
+        </div>
+        <div class="must-item">
+          <div class="must-num">4</div>
+          <div class="must-content">
+            <div class="must-title">Cập nhật nhật ký Launch</div>
+            <div class="must-sub">Timeline từng ngày · Báo cáo Mentor</div>
+            <div class="must-time">30p · Trước 18:00</div>
+          </div>
+        </div>
+        <div class="must-item">
+          <div class="must-num">5</div>
+          <div class="must-content">
+            <div class="must-title">Đóng gói + AI</div>
+            <div class="must-sub">Viết Doc · Kết nối AI vào quy trình</div>
+            <div class="must-time">1h</div>
+          </div>
+        </div>
+        <div class="must-item">
+          <div class="must-num">6</div>
+          <div class="must-content">
+            <div class="must-title">Vận động thể chất</div>
+            <div class="must-sub">Nội lực / Bơi / Chạy / Khí công</div>
+            <div class="must-time">30p</div>
+          </div>
+        </div>
+        <div class="must-item">
+          <div class="must-num">7</div>
+          <div class="must-content">
+            <div class="must-title">Flow of Thought &amp; Reflection</div>
+            <div class="must-sub">Nhìn lại · Bài học · Đúc kết ngày</div>
+            <div class="must-time">10–15p · Cuối ngày</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 MAYBE -->
+    <div class="section-block">
+      <div class="section-head">
+        <span class="section-head-icon">🌱</span>
+        <span class="section-head-title">5 Maybe – Linh hoạt theo ngày</span>
+        <span class="badge-count">5</span>
+      </div>
+      <div class="maybe-list">
+        <div class="maybe-item">
+          <div class="maybe-letter lA">A</div>
+          <div class="maybe-content">
+            <div class="maybe-title">Đào tạo nội bộ</div>
+            <div class="maybe-sub">3 buổi/tuần · Chia sẻ kiến thức ADS</div>
+          </div>
+        </div>
+        <div class="maybe-item">
+          <div class="maybe-letter lB">B</div>
+          <div class="maybe-content">
+            <div class="maybe-title">Kết nối team ADS</div>
+            <div class="maybe-sub">2 lần/tuần · Meeting · Sync tiến độ</div>
+          </div>
+        </div>
+        <div class="maybe-item">
+          <div class="maybe-letter lC">C</div>
+          <div class="maybe-content">
+            <div class="maybe-title">Check-in 1-1 / Mentor</div>
+            <div class="maybe-sub">Báo cáo kết quả · Nhận feedback</div>
+          </div>
+        </div>
+        <div class="maybe-item">
+          <div class="maybe-letter lD">D</div>
+          <div class="maybe-content">
+            <div class="maybe-title">Review dự án ASIN</div>
+            <div class="maybe-sub">Phân tích insight · Kill/Scale/Cải tiến</div>
+          </div>
+        </div>
+        <div class="maybe-item">
+          <div class="maybe-letter lE">E</div>
+          <div class="maybe-content">
+            <div class="maybe-title">Học &amp; Cập nhật kiến thức ADS</div>
+            <div class="maybe-sub">15p/ngày · Thư viện kiến thức ADS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /sidebar -->
+
+  <!-- TRACKER -->
+  <div class="tracker">
+
+    <!-- DATE HEADER + HABIT GRID -->
+    <div class="tracker-block" id="habitTracker">
+      <div class="tracker-head">
+        <div class="tracker-head-top">
+          <div class="tracker-head-title">Daily winning list – Hành trình 31 ngày</div>
+          <div class="tracker-legend">
+            <span><span class="legend-dot ld-done"></span> Đủ Must</span>
+            <span><span class="legend-dot ld-miss"></span> Chưa tick</span>
+            <span><span class="legend-dot ld-win"></span> WIN day</span>
+          </div>
+        </div>
+
+        <!-- Date row built by JS -->
+        <div class="tracker-dates" id="dateRow"></div>
+      </div>
+
+      <table class="habit-table" id="habitTable">
+        <tbody>
+          <!-- rows injected by JS -->
+        </tbody>
+      </table>
+
+      <!-- WIN ROW -->
+      <div style="border-top: 1px solid rgba(255,115,64,0.25); background: rgba(255,115,64,0.04);">
+        <table class="habit-table">
+          <tbody>
+            <tr class="win-row">
+              <td class="win-label-cell">
+                <div class="win-label"><span>🏆</span> WIN – Ngày chiến thắng</div>
+                <div style="font-size:9px; color: var(--text3); margin-top:2px;">Tick khi hoàn thành đủ 7 Must Have</div>
+              </td>
+              <td class="win-dots-cell">
+                <div class="habit-dots" id="winDots"></div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row" style="padding: 0 0 0 0;">
+      <div class="stat-card stat-gold">
+        <div class="stat-label">Ngày WIN</div>
+        <div class="stat-value" id="statWin">0</div>
+        <div class="stat-sub">/ 31 ngày</div>
+      </div>
+      <div class="stat-card stat-green">
+        <div class="stat-label">Streak hiện tại</div>
+        <div class="stat-value" id="statStreak">0</div>
+        <div class="stat-sub">ngày liên tiếp</div>
+      </div>
+      <div class="stat-card stat-blue">
+        <div class="stat-label">Đã đi qua</div>
+        <div class="stat-value" id="statDone">0</div>
+        <div class="stat-sub">ngày</div>
+      </div>
+      <div class="stat-card stat-orange">
+        <div class="stat-label">Còn lại</div>
+        <div class="stat-value" id="statLeft">60</div>
+        <div class="stat-sub">ngày</div>
+      </div>
+    </div>
+
+    <!-- OUTCOMES + OUTPUTS -->
+    <div class="tracker-block">
+      <div style="display: grid; grid-template-columns: 1fr 1fr;">
+        <div style="border-right: 1px solid var(--border);">
+          <div class="col-head col-head-green">✅ 6 Outcomes – Đo được đến 25/06</div>
+          <div style="padding: 10px 14px; display: flex; flex-direction: column; gap: 7px;">
+            <div class="outcome-item">
+              <div class="oc-num oc-num-green">1</div>
+              <div class="oc-content">
+                <div class="oc-title">Launch chuẩn 20 ASINs · đúng quy trình</div>
+                <div class="oc-deadline">→ 07/06</div>
+              </div>
+            </div>
+            <div class="outcome-item">
+              <div class="oc-num oc-num-green">2</div>
+              <div class="oc-content">
+                <div class="oc-title">Bộ KW đạt duyệt ≥90% lần đầu</div>
+                <div class="oc-deadline">→ Rolling</div>
+              </div>
+            </div>
+            <div class="outcome-item">
+              <div class="oc-num oc-num-green">3</div>
+              <div class="oc-content">
+                <div class="oc-title">800 Sales trong 4 tuần post-launch</div>
+                <div class="oc-meta">TaCoS &lt;70% · Đi tiếp ≥70% ASIN</div>
+              </div>
+            </div>
+            <div class="outcome-item">
+              <div class="oc-num oc-num-green">4</div>
+              <div class="oc-content">
+                <div class="oc-title">Hoàn thiện SOP Pre-launch → Báo cáo</div>
+                <div class="oc-deadline">→ Tuần 3</div>
+              </div>
+            </div>
+            <div class="outcome-item">
+              <div class="oc-num oc-num-green">5</div>
+              <div class="oc-content">
+                <div class="oc-title">Thư viện kiến thức ADS ≥40 đầu mục</div>
+                <div class="oc-deadline">→ 28/06</div>
+              </div>
+            </div>
+            <div class="outcome-item">
+              <div class="oc-num oc-num-green">6</div>
+              <div class="oc-content">
+                <div class="oc-title">10 dẫn chứng data actionable/ASIN</div>
+                <div class="oc-deadline">→ 30/06</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="col-head col-head-blue">📦 6 Outputs – Kiểm soát 100%</div>
+          <div style="padding: 10px 14px; display: flex; flex-direction: column; gap: 7px;">
+            <div class="outcome-item">
+              <div class="oc-num oc-num-blue">1</div>
+              <div class="oc-content">
+                <div class="oc-title">File quy trình Launching từng bước</div>
+                <div class="oc-deadline">→ 07/06</div>
+              </div>
+            </div>
+            <div class="outcome-item">
+              <div class="oc-num oc-num-blue">2</div>
+              <div class="oc-content">
+                <div class="oc-title">Nhật ký Launch mỗi ngày · 0 ngày bỏ sót</div>
+                <div class="oc-deadline">→ Báo trước 18h</div>
+              </div>
+            </div>
+            <div class="outcome-item">
+              <div class="oc-num oc-num-blue">3</div>
+              <div class="oc-content">
+                <div class="oc-title">Báo cáo chi tiết bán hàng từng ASIN</div>
+                <div class="oc-meta">Kill / Cải tiến / Scale sau 3 tuần</div>
+              </div>
+            </div>
+            <div class="outcome-item">
+              <div class="oc-num oc-num-blue">4</div>
+              <div class="oc-content">
+                <div class="oc-title">1 SOP chuẩn hóa Pre-launch → Kết quả</div>
+                <div class="oc-deadline">→ Mentor approve</div>
+              </div>
+            </div>
+            <div class="outcome-item">
+              <div class="oc-num oc-num-blue">5</div>
+              <div class="oc-content">
+                <div class="oc-title">Framework Ads 4 dạng chuẩn · không sót</div>
+                <div class="oc-deadline">→ 28/06</div>
+              </div>
+            </div>
+            <div class="outcome-item">
+              <div class="oc-num oc-num-blue">6</div>
+              <div class="oc-content">
+                <div class="oc-title">File đào tạo cho người mới vào</div>
+                <div class="oc-deadline">→ 25/06</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROADMAP -->
+    <div class="tracker-block">
+      <div class="section-head">
+        <span class="section-head-icon">🗺️</span>
+        <span class="section-head-title">Roadmap – Các giai đoạn</span>
+      </div>
+      <div class="roadmap-rows">
+        <div class="roadmap-row">
+          <div class="rm-phase-badge"><span class="rm-icon">▶️</span><span class="rm-phase-name">Chạy đà</span></div>
+          <div class="rm-dates">25/05</div>
+          <div class="rm-desc">Kết nối với Claude + AI → <strong>Chuẩn bị quy trình và công cụ</strong> – nguyên liệu cho cả hành trình</div>
+        </div>
+        <div class="roadmap-row current">
+          <div class="rm-phase-badge"><span class="rm-icon">🔥</span><span class="rm-phase-name">G1 · Nền tảng</span></div>
+          <div class="rm-dates">25/05–07/06</div>
+          <div class="rm-desc"><strong>Launching 10 ASIN đầu tiên</strong> · Chuẩn hóa KW · Hoàn thiện 11 template D1 · Tự tin với quy trình cơ bản</div>
+        </div>
+        <div class="roadmap-row">
+          <div class="rm-phase-badge"><span class="rm-icon">🚀</span><span class="rm-phase-name">G2 · Tăng tốc</span></div>
+          <div class="rm-dates">08/06–18/06</div>
+          <div class="rm-desc"><strong>Launch tiếp 10 ASIN</strong> · 5 SP Luống A launch · Output 5-6 · Playbook hoàn thiện · 4 dạng ADS thành thạo</div>
+        </div>
+        <div class="roadmap-row">
+          <div class="rm-phase-badge"><span class="rm-icon">🏆</span><span class="rm-phase-name">G3 · Thu hoạch</span></div>
+          <div class="rm-dates">19/06–25/06</div>
+          <div class="rm-desc"><strong>Phân tích báo cáo toàn bộ</strong> · 5 SP Luống B confirmed · SOP hoàn chỉnh · Tự chủ hoàn toàn 90%</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /tracker -->
+
+</div><!-- /main -->
+
+<!-- QUOTES -->
+<div class="quotes-bar">
+  <div class="quote-item">10.000 người Việt Đứng – Đủ – Đồng vươn tầm toàn cầu</div>
+  <div class="quote-item">Khi khao khát một điều, cả vũ trụ sẽ hợp lực giúp bạn đạt được điều đó</div>
+  <div class="quote-item">Làm đúng một việc – mọi việc khác trở nên đơn giản hoặc không cần thiết</div>
+</div>
+
+<!-- BOTTOM BAR -->
+<div class="bottom-bar">
+  <div class="bottom-question">"Hôm nay tôi đóng gói được gì để ngày mai không cần có mặt mà vẫn chạy?" — Lê Mai Quốc Cường · 31 ngày PPC ADS · 2026</div>
+  <div class="bottom-counters">
+    <div class="counter-item">
+      <span class="counter-dot" style="background: var(--green);"></span>
+      <span class="counter-label">Thường:</span>
+      <span class="counter-value" id="cntNormal">Đủ 7 Must</span>
+    </div>
+    <div class="counter-item">
+      <span class="counter-dot" style="background: var(--gold);"></span>
+      <span class="counter-label">Bận:</span>
+      <span class="counter-value" id="cntBusy">4★ tối thiểu</span>
+    </div>
+    <div class="counter-item">
+      <span class="counter-dot" style="background: var(--purple);"></span>
+      <span class="counter-label">T7&CN:</span>
+      <span class="counter-value" id="cntWeekend">Chỉ cần 6+7</span>
+    </div>
+    <div class="counter-item" style="margin-left: 10px; font-size: 11px; font-weight: 700; color: var(--gold); font-family: 'JetBrains Mono', monospace;">
+      <span id="winCount">0</span> / 31 ngày WIN
+    </div>
+  </div>
+</div>
+
+<script>
+const START_DATE = new Date('2026-05-25');
+const TOTAL_DAYS = 31;
+
+const HABITS = [
+  { name: 'Dậy sớm – Khởi đầu mới', sub: 'Thân · Tâm · Trí · ONE THING', icon: '⏰' },
+  { name: 'Deep Work ADS', sub: 'Nghiên cứu · Tối ưu chiến dịch', icon: '🎯' },
+  { name: 'Nghiên cứu KW & ASIN', sub: 'Tối thiểu 1h · Chuẩn hóa bộ KW', icon: '🔑' },
+  { name: 'Cập nhật nhật ký Launch', sub: 'Timeline ngày · Báo Mentor trước 18h', icon: '📋' },
+  { name: 'Đóng gói + AI', sub: 'Viết Doc · Kết nối AI', icon: '🤖' },
+  { name: 'Vận động thể chất', sub: 'Bơi / Chạy / Khí công', icon: '💪' },
+  { name: 'Flow of Thought & Reflection', sub: 'Đúc kết · Bài học · Mai tốt hơn', icon: '🌙' },
+];
+
+const KEY = 'dwl_qc_2026';
+
+function loadData() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; }
+}
+function saveData(d) {
+  try { localStorage.setItem(KEY, JSON.stringify(d)); } catch {}
+}
+
+function getDates() {
+  const dates = [];
+  for (let i = 0; i < TOTAL_DAYS; i++) {
+    const d = new Date(START_DATE);
+    d.setDate(d.getDate() + i);
+    dates.push(d);
+  }
+  return dates;
+}
+
+function fmt(d) {
+  return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`;
+}
+
+function buildDateRow(dates) {
+  const row = document.getElementById('dateRow');
+  row.innerHTML = '';
+  dates.forEach((d, i) => {
+    const col = document.createElement('div');
+    col.className = 'date-col';
+    const months = ['T1','T2','T3','T4','T5','T6','T7','T8','T9','T10','T11','T12'];
+    col.innerHTML = `<div class="date-num">${d.getDate()}</div><div class="date-month">${months[d.getMonth()]}</div>`;
+    row.appendChild(col);
+  });
+}
+
+function buildHabitRows(dates, data) {
+  const tbody = document.querySelector('#habitTable tbody');
+  tbody.innerHTML = '';
+  HABITS.forEach((h, hi) => {
+    const tr = document.createElement('tr');
+    tr.className = 'habit-row';
+    const labelTd = document.createElement('td');
+    labelTd.className = 'habit-label-cell';
+    labelTd.innerHTML = `<div class="habit-label-name">${h.icon} ${h.name}</div><div class="habit-label-sub">${h.sub}</div>`;
+    const dotsTd = document.createElement('td');
+    dotsTd.className = 'habit-dots-cell';
+    const dotsDiv = document.createElement('div');
+    dotsDiv.className = 'habit-dots';
+    dates.forEach((d, di) => {
+      const key = `h${hi}_d${di}`;
+      const dot = document.createElement('div');
+      dot.className = 'hdot' + (data[key] ? ' done' : '');
+      dot.title = fmt(d);
+      dot.addEventListener('click', () => {
+        data[key] = !data[key];
+        dot.classList.toggle('done', data[key]);
+        saveData(data);
+        updateWinRow(dates, data);
+        updateStats(dates, data);
+      });
+      dotsDiv.appendChild(dot);
+    });
+    dotsTd.appendChild(dotsDiv);
+    tr.appendChild(labelTd);
+    tr.appendChild(dotsTd);
+    tbody.appendChild(tr);
+  });
+}
+
+function buildWinDots(dates, data) {
+  const container = document.getElementById('winDots');
+  container.innerHTML = '';
+  dates.forEach((d, di) => {
+    const dot = document.createElement('div');
+    const isWin = isWinDay(di, data);
+    dot.className = 'hdot' + (isWin ? ' win' : '');
+    dot.title = fmt(d) + (isWin ? ' ★ WIN' : '');
+    container.appendChild(dot);
+  });
+}
+
+function isWinDay(di, data) {
+  for (let hi = 0; hi < HABITS.length; hi++) {
+    if (!data[`h${hi}_d${di}`]) return false;
+  }
+  return true;
+}
+
+function updateWinRow(dates, data) {
+  const container = document.getElementById('winDots');
+  const dots = container.querySelectorAll('.hdot');
+  dates.forEach((d, di) => {
+    const isWin = isWinDay(di, data);
+    dots[di].className = 'hdot' + (isWin ? ' win' : '');
+    dots[di].title = fmt(d) + (isWin ? ' ★ WIN' : '');
+  });
+  updateStats(dates, data);
+}
+
+function updateStats(dates, data) {
+  let winCount = 0;
+  let streak = 0;
+  let maxStreak = 0;
+  let currentStreak = 0;
+  let doneCount = 0;
+
+  const today = new Date();
+  dates.forEach((d, di) => {
+    const isPast = d <= today;
+    if (isPast) doneCount++;
+    const win = isWinDay(di, data);
+    if (win) { winCount++; currentStreak++; maxStreak = Math.max(maxStreak, currentStreak); }
+    else { currentStreak = 0; }
+    streak = currentStreak;
+  });
+
+  document.getElementById('statWin').textContent = winCount;
+  document.getElementById('statStreak').textContent = streak;
+  document.getElementById('statDone').textContent = doneCount;
+  document.getElementById('statLeft').textContent = Math.max(0, TOTAL_DAYS - doneCount);
+  document.getElementById('winCount').textContent = winCount;
+}
+
+function init() {
+  const dates = getDates();
+  const data = loadData();
+  buildDateRow(dates);
+  buildHabitRows(dates, data);
+  buildWinDots(dates, data);
+  updateStats(dates, data);
+}
+
+init();
+</script>
+</body>
+</html>
